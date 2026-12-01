@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio de evaluación y selección de modelos para DevLibrary AI.">
+  <title>Model Lab · DevLibrary AI</title>
+  <link rel="icon" href="assets/icons/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=selector-v4">
+  <link rel="stylesheet" href="css/model-lab.css?v=calculadora-v5">
+  <script src="js/models.js" defer></script>
+  <script src="js/lab-seed.js" defer></script>
+  <script src="js/matrix.js" defer></script>
+  <script src="js/evaluation.js" defer></script>
+  <script src="js/model-lab.js?v=calculadora-v5" defer></script>
+  <script src="js/model-lab-engine.js?v=selector-v4" defer></script>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="sub-header">
+    <div class="sub-header__inner lab-width">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/brand.svg" width="28" height="28" alt="">
+        <span>DevLibrary <span class="brand__accent">AI</span></span>
+      </a>
+      <nav class="sub-nav" aria-label="Navegación principal">
+        <a href="index.html">Chat</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="estados.html">Estados</a>
+        <a id="tc-nav-lab" href="model-lab.html" aria-current="page">Model Lab</a>
+        <a id="tc-nav-calc" href="model-lab.html?v=calculadora-v5#calculadora">Calculadora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="page lab-width lab" tabindex="-1">
+    <header class="lab-hero">
+      <div class="lab-hero__heading">
+        <div>
+          <p class="eyebrow">RIWI · Inteligencia artificial · Sesión 6</p>
+          <h1>Model Lab</h1>
+          <p>Compara tres modelos con las mismas consultas y ajusta la matriz a las prioridades de DevLibrary AI.</p>
+        </div>
+        <aside class="lab-summary" aria-label="Estado de la evaluación">
+          <p>Estado del estudio</p>
+          <strong id="study-status">Preparando registros</strong>
+          <progress id="study-progress" value="0" max="15" aria-label="Evaluaciones completadas"></progress>
+          <span id="study-cohort"></span>
+          <span id="study-selection"></span>
+        </aside>
+      </div>
+      <dl id="lab-stats" class="lab-stats" aria-label="Progreso de evaluaciones"></dl>
+    </header>
+    <nav class="section-nav lab-nav" aria-label="Secciones del laboratorio">
+      <a href="#candidatos">Candidatos</a>
+      <a href="#ecosistema">Ecosistema</a>
+      <a href="#evaluaciones">Evaluaciones</a>
+      <a href="#comparador">Comparador</a>
+      <a href="#matriz">Matriz</a>
+      <a href="#datos">Datos</a>
+    </nav>
+    <noscript><p class="lab-notice">Activa JavaScript para registrar evaluaciones y usar la matriz.</p></noscript>
+    <p id="lab-fatal" class="lab-notice" role="alert" hidden>El laboratorio no pudo iniciar. Verifica que se extrajeron todos los archivos del ZIP.</p>
+
+    <section id="candidatos" class="lab-section" aria-labelledby="candidates-title">
+      <div class="lab-section__heading">
+        <h2 id="candidates-title">Modelos candidatos</h2>
+        <p>Un proveedor directo, una ejecución local y un intermediario.</p>
+      </div>
+      <div class="lab-grid" id="candidate-cards"></div>
+    </section>
+
+    <section id="ecosistema" class="lab-section" aria-labelledby="ecosystem-title">
+      <div class="lab-section__heading"><h2 id="ecosystem-title">Ecosistema de modelos</h2></div>
+      <div class="lab-grid lab-research">
+        <article class="lab-panel">
+          <h3>Familias y proveedores</h3>
+          <p>Google Gemini ofrece inferencia gestionada. Qwen y Gemma distribuyen pesos bajo licencias específicas. El acceso a los pesos y el lugar de ejecución son propiedades independientes.</p>
+          <p>Google AI Studio da acceso directo a Gemini. OpenRouter enruta solicitudes de distintos modelos a proveedores de inferencia. El intermediario añade políticas, cuotas y condiciones de enrutamiento.</p>
+          <ul class="lab-links">
+            <li><a href="https://ai.google.dev/gemini-api/docs/models">Catálogo de Gemini</a></li>
+            <li><a href="https://openrouter.ai/docs/guides/routing/provider-selection">Enrutamiento en OpenRouter</a></li>
+          </ul>
+        </article>
+        <article class="lab-panel">
+          <h3>Hugging Face y ejecución local</h3>
+          <p>Explora el Hub por tarea, idioma y licencia. Revisa la ficha, los archivos y la revisión del artefacto. Un GGUF cuantizado reduce los recursos necesarios y puede alterar la calidad.</p>
+          <p>Ollama y llama.cpp ejecutan modelos en hardware propio. Dimensiona memoria, almacenamiento y contexto con el archivo y la configuración reales.</p>
+          <ul class="lab-links">
+            <li><a href="https://huggingface.co/docs/hub/models-cards">Fichas del Hub</a></li>
+            <li><a href="https://ollama.com/library/qwen2.5-coder">Biblioteca de Ollama</a></li>
+          </ul>
+        </article>
+        <article class="lab-panel">
+          <h3>Español y benchmarks</h3>
+          <p>Latam-GPT, impulsado por CENIA, publica una versión ajustada de Llama 3.1 de 70B para América Latina. La ficha declara español, portugués e inglés. Su tamaño exige más recursos que el candidato local.</p>
+          <p>IFEval mide seguimiento de instrucciones verificables y MATH evalúa problemas matemáticos. Los resultados dependen de la versión, la configuración y la prueba. Evalúa aparte la enseñanza de código en español.</p>
+          <ul class="lab-links">
+            <li><a href="https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0">Ficha de Latam-GPT</a></li>
+            <li><a href="https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/about">Open LLM Leaderboard</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="evaluaciones" class="lab-section" aria-labelledby="evaluations-title">
+      <div class="lab-section__heading">
+        <h2 id="evaluations-title">Evaluaciones</h2>
+        <p>Abre una conversación nueva por caso. Envía el mismo prompt y registra el texto completo y la evidencia de cada ejecución.</p>
+      </div>
+      <div class="lab-split">
+        <div class="lab-panel lab-stack">
+          <details open>
+            <summary>Prompt común <span class="lab-meta" id="prompt-version"></span></summary>
+            <pre id="common-prompt" class="lab-text"></pre>
+            <button class="lab-button" type="button" id="copy-prompt">Copiar prompt</button>
+          </details>
+          <div class="lab-rule">
+            <label for="eval-case">Caso de prueba</label>
+            <select id="eval-case"></select>
+          </div>
+          <div id="case-detail" class="lab-stack"></div>
+          <button class="lab-button" type="button" id="copy-case">Copiar consulta</button>
+          <p class="lab-meta" id="cohort-source"></p>
+        </div>
+
+        <form id="evaluation-form" class="lab-panel lab-stack">
+          <h3>Registro de ejecución</h3>
+          <p id="record-state" class="lab-meta"></p>
+          <div class="lab-fields">
+            <div><label for="eval-model">Candidato</label><select id="eval-model"></select></div>
+            <div><label for="eval-status">Estado</label><select id="eval-status" name="status"></select></div>
+          </div>
+          <div><label for="eval-response">Respuesta completa</label><textarea id="eval-response" name="response" rows="6" maxlength="60000"></textarea></div>
+          <div class="lab-fields">
+            <div><label for="eval-quality">Calidad (1–5)</label><input id="eval-quality" name="qualityScore" type="number" min="1" max="5" step="1"></div>
+            <div><label for="eval-latency">Latencia total (ms)</label><input id="eval-latency" name="latencyMs" type="number" min="1" max="9007199254740991" step="1"></div>
+          </div>
+          <div><label for="eval-time">Fecha y hora de ejecución</label><input id="eval-time" name="executedAt" type="datetime-local" step="0.001" aria-describedby="eval-time-help"><p class="lab-meta" id="eval-time-help">Hora local del navegador. Se guarda en UTC.</p></div>
+          <div><label for="eval-configuration">Configuración y condiciones</label><textarea id="eval-configuration" name="configuration" rows="2" maxlength="4000" placeholder="Identificador, canal, parámetros, entorno y método de tiempo"></textarea></div>
+          <div><label for="eval-evidence">Referencia de evidencia</label><input id="eval-evidence" name="evidence" maxlength="2000" placeholder="Ruta relativa o referencia verificable"></div>
+          <div><label for="eval-observations">Justificación y observaciones</label><textarea id="eval-observations" name="observations" rows="3" maxlength="8000"></textarea></div>
+          <div class="lab-actions">
+            <button class="lab-button lab-button--primary" type="submit">Guardar evaluación</button>
+            <button class="lab-button" id="revert-form" type="button">Descartar edición</button>
+          </div>
+          <p id="eval-message" class="lab-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <details class="lab-panel lab-tracker">
+        <summary>Ver estado de los quince registros</summary>
+        <div class="lab-table-wrap" tabindex="0" aria-label="Tabla de evaluaciones">
+          <table><caption class="visually-hidden">Estado de cada caso por candidato</caption><thead id="tracker-head"></thead><tbody id="tracker-body"></tbody></table>
+        </div>
+      </details>
+    </section>
+
+    <section id="diagnostico-v3" class="lab-section" aria-labelledby="v3-title">
+      <div class="lab-section__heading">
+        <h2 id="v3-title">Diagnóstico del motor V3</h2>
+        <p>Prueba candidatos con el mismo prompt y casos provisionales. Los resultados se exportan aparte del estudio P1.</p>
+      </div>
+      <form class="lab-panel lab-stack" id="v3-lab-form" hidden>
+        <details class="dev-picker" id="v3-picker">
+          <summary><span id="v3-picker-model">Seleccionar modelo</span><small>Balanceado</small></summary>
+          <section class="dev-picker__panel" aria-label="Seleccionar modelo y caso">
+            <p class="dev-picker__heading">Seleccionar modelo</p>
+            <div class="lab-fields">
+              <div><label for="v3-model">Modelo disponible</label><select id="v3-model"></select></div>
+              <div><label for="v3-case">Caso provisional</label><select id="v3-case"></select></div>
+            </div>
+          </section>
+        </details>
+        <label class="lab-meta" id="v3-consent-label" hidden><input id="v3-consent" type="checkbox">
+          Autorizar el envío del caso sintético y el prompt común al proveedor externo.</label>
+        <div class="lab-actions">
+          <button class="lab-button lab-button--primary" type="submit">Ejecutar caso</button>
+          <button class="lab-button" type="button" id="v3-cancel" hidden>Cancelar ejecución</button>
+          <button class="lab-button" type="button" id="v3-export" disabled>Exportar diagnósticos V3</button>
+        </div>
+      </form>
+      <p class="lab-message" id="v3-status" role="status">Inicia el backend local para ejecutar diagnósticos.</p>
+      <div class="lab-grid" id="v3-results"></div>
+    </section>
+
+    <section id="comparador" class="lab-section" aria-labelledby="compare-title">
+      <div class="lab-section__heading">
+        <h2 id="compare-title">Comparador de respuestas</h2>
+        <p>Revisa qué respondió cada modelo, cuánto tardó y cómo se calificó.</p>
+      </div>
+      <div class="lab-comparison-filter"><label for="compare-case">Caso a comparar</label><select id="compare-case"></select></div>
+      <div class="lab-grid" id="comparison"></div>
+    </section>
+
+    <section id="matriz" class="lab-section" aria-labelledby="matrix-title">
+      <div class="lab-section__heading">
+        <h2 id="matrix-title">Matriz de selección</h2>
+        <p>Usa enteros del 1 al 5. Una nota alta representa una condición más favorable. Cada aporte es la nota multiplicada por el peso y dividida entre 100.</p>
+      </div>
+      <div class="lab-panel lab-stack">
+        <div class="lab-fields lab-scenario">
+          <div><label for="scenario">Escenario de pesos</label><select id="scenario">
+            <option value="educativo">Educativo</option><option value="economico">Económico</option>
+            <option value="privacidad">Privacidad prioritaria</option><option value="rendimiento">Rendimiento</option>
+            <option value="personalizado">Personalizado</option>
+          </select></div>
+          <button class="lab-button" id="reset-weights" type="button">Restablecer pesos</button>
+        </div>
+        <fieldset aria-describedby="weights-message">
+          <legend>Pesos por criterio (%)</legend>
+          <div class="lab-fields lab-weights" id="weight-fields"></div>
+          <p class="lab-message" id="weights-message" role="status"></p>
+        </fieldset>
+        <div class="lab-table-wrap" tabindex="0" aria-label="Calificaciones de la matriz">
+          <table><caption class="visually-hidden">Calificaciones editables por candidato y criterio</caption><thead id="score-head"></thead><tbody id="score-body"></tbody></table>
+        </div>
+        <details id="matrix-justifications"><summary>Justificaciones y notas derivadas de la rúbrica</summary><div class="lab-grid" id="reason-fields"></div></details>
+      </div>
+      <div class="lab-panel lab-stack" aria-labelledby="results-title">
+        <h3 id="results-title">Clasificación y sensibilidad</h3>
+        <p id="selection-state" class="lab-notice" role="status"></p>
+        <div id="matrix-chart" class="lab-chart" aria-hidden="true"></div>
+        <div class="lab-table-wrap" tabindex="0" aria-label="Resultados ponderados">
+          <table><caption class="visually-hidden">Puntuaciones y aportes ponderados</caption><thead id="result-head"></thead><tbody id="result-body"></tbody></table>
+        </div>
+        <div id="sensitivity"></div>
+      </div>
+    </section>
+
+    <section id="datos" class="lab-section" aria-labelledby="data-title">
+      <div class="lab-section__heading">
+        <h2 id="data-title">Datos y recuperación</h2>
+        <p>Conserva una copia JSON para recuperar el estudio o trasladarlo. Registra únicamente material de prueba sin secretos ni datos personales.</p>
+      </div>
+      <div class="lab-panel lab-stack">
+        <div class="lab-actions">
+          <button class="lab-button" id="export-json" type="button">Exportar estudio JSON</button>
+          <button class="lab-button" id="export-csv" type="button">Exportar matriz CSV</button>
+          <button class="lab-button" id="reset-study" type="button">Restaurar datos de entrega</button>
+        </div>
+        <div class="lab-fields">
+          <div><label for="import-json">Importar un estudio JSON</label><input type="file" id="import-json" accept=".json,application/json"></div>
+          <div><label for="import-cases">Sustituir los cinco casos (JSON)</label><input type="file" id="import-cases" accept=".json,application/json" aria-describedby="cohort-format"></div>
+        </div>
+        <p class="lab-meta" id="cohort-format">Usa la estructura de <a href="docs/test-cases.json">test-cases.json</a>. La sustitución abre una cohorte nueva y permite descargar primero la actual.</p>
+        <p id="data-message" class="lab-message" role="status"></p>
+        <p id="storage-message" class="lab-meta" role="status"></p>
+      </div>
+    </section>
+    <section id="calculadora" class="lab-section token-calc" aria-labelledby="tc-title" tabindex="-1">
+      <header class="token-calc__intro">
+        <p class="eyebrow"><span>DevLibrary</span><span aria-hidden="true">/</span><span class="token-calc__context">Token Lab</span></p>
+        <h2 id="tc-title">Calculadora de tokens y costos</h2>
+        <p>Estima el costo de una consulta sin ejecutar el modelo.</p>
+      </header>
+      <noscript><p>Activa JavaScript para usar la calculadora.</p></noscript>
+      <div class="token-calc__layout">
+        <form id="tc-form" class="token-calc__panel" aria-labelledby="tc-setup-title" novalidate>
+          <header class="token-calc__form-head"><h3 id="tc-setup-title">Datos de la consulta</h3></header>
+          <label for="tc-model">Modelo o tarifa de referencia</label>
+          <select id="tc-model" >
+            <option value="local">Ollama · Qwen2.5-Coder 3B (local)</option>
+            <option value="free">API gratuita (dentro de su cuota)</option>
+            <option value="gemini">Gemini 3.1 Flash-Lite · tarifa de pago</option>
+            <option value="groq">Groq Qwen3.8 27B · tarifa de pago</option>
+            <option value="manual">Tarifa personalizada</option>
+          </select>
+          <fieldset class="token-calc__entry-fields">
+            <legend class="visually-hidden">Tokens por consulta</legend>
+            <div class="token-calc__pair">
+              <label>Tokens de entrada<input name="inputTokens" inputmode="numeric" value="203" maxlength="7" required></label>
+              <label>Tokens de salida<input name="outputTokens" inputmode="numeric" value="316" maxlength="7" required></label>
+            </div>
+            <button type="button" id="tc-example" class="token-calc__example">Usar ejemplo de Ollama</button>
+          </fieldset>
+          <details id="tc-advanced" class="token-calc__disclosure"><summary>Ajustes de la estimación</summary>
+            <p id="tc-mode" class="token-calc__help"></p>
+          <fieldset>
+            <legend>Tarifas <span>USD por millón de tokens</span></legend>
+            <div class="token-calc__pair">
+              <label>Entrada<input name="inputRate" inputmode="decimal" value="0" maxlength="14" readonly></label>
+              <label>Salida<input name="outputRate" inputmode="decimal" value="0" maxlength="14" readonly></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Uso diario y presupuesto</legend>
+            <div class="token-calc__pair">
+              <label>Usuarios activos al día<input name="users" inputmode="numeric" value="100" maxlength="7" required></label>
+              <label>Consultas por usuario al día<input name="daily" inputmode="decimal" value="5" maxlength="14" required></label>
+            </div>
+            <label>Tope mensual (USD)<input name="cap" inputmode="decimal" value="0" maxlength="14" required></label>
+          </fieldset>
+          </details>
+          <p id="tc-error" class="token-calc__error" role="status" hidden></p>
+          <button type="button" id="tc-jump" class="lab-button lab-button--primary token-calc__jump">Ver resultados ↓</button>
+        </form>
+        <div id="tc-results" class="token-calc__results">
+          <section class="token-calc__panel token-calc__total" aria-labelledby="tc-cost-title">
+            <h3 id="tc-cost-title" tabindex="-1">Costo por consulta</h3>
+            <output id="tc-call" aria-live="off"></output>
+            <p id="tc-split"></p>
+          </section>
+          <details class="token-calc__disclosure" id="tc-breakdown"><summary>Desglose y fórmula</summary>
+            <section class="token-calc__trace" aria-labelledby="tc-trace-title">
+              <header><h4 id="tc-trace-title">Huella de la consulta</h4><span>01 / TRAZA</span></header>
+              <div class="token-calc__stages">
+                <div><span>Entrada</span><strong id="tc-trace-in"></strong></div>
+                <span class="token-calc__arrow" aria-hidden="true">→</span>
+                <div><span>Salida</span><strong id="tc-trace-out"></strong></div>
+              </div>
+              <div id="tc-trace-strip" class="token-calc__strip" aria-hidden="true"></div>
+              <p id="tc-trace-share" class="token-calc__help"></p>
+              <p id="tc-trace-insight" class="token-calc__insight"></p>
+            </section>
+            <details class="token-calc__formula"><summary>Ver fórmula</summary><p id="tc-formula" class="token-calc__help"></p></details>
+          </details>
+          <details class="token-calc__disclosure" id="tc-projections"><summary>Consumo y proyecciones</summary>
+          <section class="token-calc__panel" aria-labelledby="tc-day-title">
+            <h3 id="tc-day-title">Consumo diario estimado</h3>
+            <p id="tc-volume" class="token-calc__help"></p>
+            <dl id="tc-kpis" class="token-calc__kpis">
+              <div><dt>Entrada</dt><dd id="tc-in-day"></dd></div>
+              <div><dt>Salida</dt><dd id="tc-out-day"></dd></div>
+              <div><dt>Costo por día</dt><dd id="tc-cost-day"></dd></div>
+            </dl>
+          </section>
+          <section class="token-calc__panel" aria-labelledby="tc-month-title">
+            <h3 id="tc-month-title">Proyección mensual</h3>
+            <p id="tc-month" class="token-calc__help"></p>
+            <table class="token-calc__table">
+              <thead><tr><th scope="col">Consultas</th><th scope="col">Costo</th><th scope="col">Presupuesto</th></tr></thead>
+              <tbody id="tc-scenarios"></tbody>
+            </table>
+          </section>
+          </details>
+        </div>
+      </div>
+      <details class="token-calc__disclosure"><summary>Supuestos y fuentes</summary>
+      <p class="token-calc__foot">Se asume una llamada por consulta, 30 días al mes y sin caché, reintentos ni impuestos. Los escenarios son proyecciones; no garantizan cuota disponible. El tope es una referencia y no cambia la política de $0 COP de DevLibrary.</p>
+      <p class="token-calc__foot">Tarifas de pago consultadas el <time datetime="2026-12-15">15 de diciembre de 2026</time>: <a href="https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite">Google</a> y <a href="https://console.groq.com/docs/models">Groq</a>. Diseño funcional inspirado en la <a href="https://tokens-riwi.netlify.app/calculadora">calculadora de RIWI</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="sub-footer lab-width">
+    <p>DevLibrary AI · RIWI</p>
+    <ul class="lab-links">
+      <li><a href="docs/evaluation-protocol.md">Protocolo</a></li>
+      <li><a href="docs/scoring-rubric.md">Rúbrica</a></li>
+      <li><a href="docs/review.md">Review académica</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
