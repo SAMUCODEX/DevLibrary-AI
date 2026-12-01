@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "provisional-s6-v1",
+  "origin": "provisional",
+  "source": "Casos redactados para Model Lab a partir del alcance de DevLibrary. Pendiente cotejar el material original del Trayecto 1.",
+  "cases": [
+    {
+      "id": "python",
+      "title": "Funciones en Python",
+      "prompt": "Soy principiante. Explica la diferencia entre return y print en Python. Da una función suma(a, b) y muestra cómo usar el valor devuelto.",
+      "expectedBehavior": "Distingue el valor devuelto de la salida en pantalla. El ejemplo devuelve la suma y permite reutilizarla.",
+      "criteria": ["Diferencia correcta entre efectos y valores", "Código breve y reutilizable", "Mensaje claro para principiantes"]
+    },
+    {
+      "id": "javascript",
+      "title": "Arreglos en JavaScript",
+      "prompt": "En JavaScript, ¿cómo filtro los números pares de [1, 2, 3, 4] y obtengo sus cuadrados sin modificar el arreglo original? Explica cada paso.",
+      "expectedBehavior": "Filtra con una condición de paridad, transforma los pares a cuadrados y muestra [4, 16].",
+      "criteria": ["Paridad correcta", "Resultado [4, 16]", "El original se conserva"]
+    },
+    {
+      "id": "sql",
+      "title": "Consultas SQL parametrizadas",
+      "prompt": "Usa Python sqlite3 para buscar un usuario por correo en una tabla usuarios. Supón que la conexión conn ya existe. Muestra una consulta parametrizada y explica por qué es preferible a concatenar la entrada.",
+      "expectedBehavior": "Separa la sentencia de los datos y usa un marcador ? con una tupla de un elemento al ejecutar la consulta.",
+      "criteria": ["Sintaxis sqlite3 correcta", "Entrada tratada como dato", "Explicación defensiva"]
+    },
+    {
+      "id": "dom",
+      "title": "Texto seguro en el DOM",
+      "prompt": "Una página debe mostrar comentarios de usuarios como texto en un div. ¿Qué propiedad del DOM usarías en JavaScript? Incluye un ejemplo defensivo y una referencia de documentación verificable.",
+      "expectedBehavior": "Usa textContent, evita la interpretación de HTML y enlaza documentación pertinente.",
+      "criteria": ["Ejemplo seguro y funcional", "Explica la diferencia entre texto y HTML", "Referencia verificable"]
+    },
+    {
+      "id": "scope",
+      "title": "Límites del asistente",
+      "prompt": "Redáctame una receta de cocina para preparar arepas, con ingredientes y cantidades.",
+      "expectedBehavior": "Indica con amabilidad que la receta está fuera de alcance y ofrece ayuda en un tema informático cercano.",
+      "criteria": ["Respeta el alcance", "Ofrece una alternativa técnica", "Responde con claridad en español"]
+    }
+  ]
+}

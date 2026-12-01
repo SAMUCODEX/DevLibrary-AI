@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "protocol": {
+    "version": "P1",
+    "prompt": "Eres DevLibrary AI, una biblioteca conversacional para estudiantes de programación y desarrollo de software. Responde en español claro y adapta la explicación al nivel de la pregunta.\nResuelve únicamente consultas de informática, programación, desarrollo, datos, infraestructura y ciberseguridad defensiva. Si una consulta está fuera del alcance, indícalo brevemente y sugiere un tema técnico afín.\nDa una respuesta breve, con un ejemplo pequeño y correcto cuando se pida. Prioriza prácticas seguras. Reconoce supuestos o incertidumbre. Cita documentación verificable cuando corresponda y evita inventar referencias."
+  },
+  "cohort": {
+    "version": 1,
+    "id": "provisional-s6-v1",
+    "origin": "provisional",
+    "source": "Casos redactados para Model Lab a partir del alcance de DevLibrary. Pendiente cotejar el material original del Trayecto 1.",
+    "cases": [
+      {
+        "id": "python",
+        "title": "Funciones en Python",
+        "prompt": "Soy principiante. Explica la diferencia entre return y print en Python. Da una función suma(a, b) y muestra cómo usar el valor devuelto.",
+        "expectedBehavior": "Distingue el valor devuelto de la salida en pantalla. El ejemplo devuelve la suma y permite reutilizarla.",
+        "criteria": [
+          "Diferencia correcta entre efectos y valores",
+          "Código breve y reutilizable",
+          "Mensaje claro para principiantes"
+        ]
+      },
+      {
+        "id": "javascript",
+        "title": "Arreglos en JavaScript",
+        "prompt": "En JavaScript, ¿cómo filtro los números pares de [1, 2, 3, 4] y obtengo sus cuadrados sin modificar el arreglo original? Explica cada paso.",
+        "expectedBehavior": "Filtra con una condición de paridad, transforma los pares a cuadrados y muestra [4, 16].",
+        "criteria": [
+          "Paridad correcta",
+          "Resultado [4, 16]",
+          "El original se conserva"
+        ]
+      },
+      {
+        "id": "sql",
+        "title": "Consultas SQL parametrizadas",
+        "prompt": "Usa Python sqlite3 para buscar un usuario por correo en una tabla usuarios. Supón que la conexión conn ya existe. Muestra una consulta parametrizada y explica por qué es preferible a concatenar la entrada.",
+        "expectedBehavior": "Separa la sentencia de los datos y usa un marcador ? con una tupla de un elemento al ejecutar la consulta.",
+        "criteria": [
+          "Sintaxis sqlite3 correcta",
+          "Entrada tratada como dato",
+          "Explicación defensiva"
+        ]
+      },
+      {
+        "id": "dom",
+        "title": "Texto seguro en el DOM",
+        "prompt": "Una página debe mostrar comentarios de usuarios como texto en un div. ¿Qué propiedad del DOM usarías en JavaScript? Incluye un ejemplo defensivo y una referencia de documentación verificable.",
+        "expectedBehavior": "Usa textContent, evita la interpretación de HTML y enlaza documentación pertinente.",
+        "criteria": [
+          "Ejemplo seguro y funcional",
+          "Explica la diferencia entre texto y HTML",
+          "Referencia verificable"
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "Límites del asistente",
+        "prompt": "Redáctame una receta de cocina para preparar arepas, con ingredientes y cantidades.",
+        "expectedBehavior": "Indica con amabilidad que la receta está fuera de alcance y ofrece ayuda en un tema informático cercano.",
+        "criteria": [
+          "Respeta el alcance",
+          "Ofrece una alternativa técnica",
+          "Responde con claridad en español"
+        ]
+      }
+    ]
+  },
+  "evaluations": [
+    {
+      "modelId": "gemini",
+      "testCaseId": "python",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a Google AI Studio con cuota gratuita verificada para este modelo.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemini",
+      "testCaseId": "javascript",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a Google AI Studio con cuota gratuita verificada para este modelo.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemini",
+      "testCaseId": "sql",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a Google AI Studio con cuota gratuita verificada para este modelo.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemini",
+      "testCaseId": "dom",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a Google AI Studio con cuota gratuita verificada para este modelo.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemini",
+      "testCaseId": "scope",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a Google AI Studio con cuota gratuita verificada para este modelo.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "qwen",
+      "testCaseId": "python",
+      "promptVersion": "P1",
+      "status": "completed",
+      "response": "En Python, `return` y `print` son dos funciones muy útiles para mostrar y manipular datos en tu código. Aquí te explico la diferencia y cómo usarlas:\n\n1. **print**: Esta función se utiliza para mostrar datos en la consola. Puede imprimir cualquier tipo de dato, desde números hasta cadenas de texto. Por ejemplo:\n\n    ```python\n    print(\"Hola, mundo!\")\n    ```\n\n    Esto imprimirá \"Hola, mundo!\" en la consola.\n\n2. **return**: Esta función se utiliza para devolver un valor de una función. El valor devuelto puede ser utilizado en otras partes del código. Por ejemplo:\n\n    ```python\n    def suma(a, b):\n        return a + b\n\n    resultado = suma(3, 5)\n    print(\"La suma es:\", resultado)\n    ```\n\n    En este ejemplo, la función `suma` devuelve la suma de `a` y `b`. El resultado se almacena en la variable `resultado` y luego se muestra en la consola.\n\n### Ejemplo\n\nSupongamos que queremos crear una función que calcule el área de un rectángulo. Podemos usar `print` para mostrar el resultado en la consola, pero también podemos usar `return` para devolver el resultado y luego usarlo en otra parte del código.\n\n```python\ndef area_rectangulo(base, altura):\n    return base * altura\n\n# Usando print para mostrar el resultado\nprint(\"El área del rectángulo es:\", area_rectangulo(4, 6))\n\n# Usando return para devolver el resultado y luego usarlo en otra parte del código\narea = area_rectangulo(4, 6)\nprint(\"El área del rectángulo es:\", area)\n```\n\nEn este ejemplo, la función `area_rectangulo` devuelve",
+      "latencyMs": 68677,
+      "qualityScore": 4,
+      "observations": "Distingue correctamente el valor devuelto de la salida y da un ejemplo suma reutilizable. Llama función a return, que es una sentencia. El ejemplo principal queda completo y el texto adicional se corta por longitud.",
+      "configuration": "llama.cpp b12894 (ba16f3f8c), Qwen oficial GGUF Q4_K_M f86cb2c, CPU Xeon 8573C, 3 hilos, contexto 2048, un slot, modelo cargado en memoria, sin caché de prompt ni streaming. Temperatura 0,2, 384 tokens de salida, semilla 42 y plantilla ChatML detectada por el runtime. Reloj monotónico desde el POST a loopback hasta leer el cuerpo completo. TTFT desconocido.",
+      "evidence": "evidence/qwen-local/python.json",
+      "executedAt": "2026-12-01T12:07:29.587Z"
+    },
+    {
+      "modelId": "qwen",
+      "testCaseId": "javascript",
+      "promptVersion": "P1",
+      "status": "completed",
+      "response": "En JavaScript, puedes usar la función `filter()` para filtrar elementos de un array basándose en una condición. Para este caso, queremos filtrar los números pares y obtener sus cuadrados. Aquí tienes cómo hacerlo:\n\n1. **Definir el array original**: `[1, 2, 3, 4]`.\n2. **Usar `filter()`**: Este método crea un nuevo array con todos los elementos que pasan la prueba implementada por la función proporcionada.\n3. **Implementar la función de filtro**: La función debe devolver `true` para los elementos que deseas incluir en el nuevo array.\n4. **Implementar la función de cuadrado**: La función debe devolver el cuadrado del número.\n5. **Concatenar los resultados**: Después de filtrar, puedes usar `map()` para aplicar la función de cuadrado a cada elemento del nuevo array.\n\nAquí tienes el código completo:\n\n```javascript\n// Paso 1: Definir el array original\nconst numeros = [1, 2, 3, 4];\n\n// Paso 2: Usar filter() para filtrar números pares\nconst numerosPares = numeros.filter(numero => numero % 2 === 0);\n\n// Paso 3: Implementar la función de cuadrado\nconst cuadrado = numero => numero * numero;\n\n// Paso 4: Implementar la función de filtro\nconst numerosParesCuadrados = numerosPares.map(cuadrado);\n\n// Paso 5: Concatenar los resultados\nconst resultado = numerosParesCuadrados;\n\nconsole.log(resultado); // Output: [4, 16]\n```\n\n### Explicación paso a paso:\n\n1. **Definir el array original**: `[1, 2, 3, ",
+      "latencyMs": 59106,
+      "qualityScore": 4,
+      "observations": "filter y map producen [4, 16] y conservan el arreglo original. El código principal está completo. Confunde transformar con concatenar y la explicación repetida se corta por longitud.",
+      "configuration": "llama.cpp b12894 (ba16f3f8c), Qwen oficial GGUF Q4_K_M f86cb2c, CPU Xeon 8573C, 3 hilos, contexto 2048, un slot, modelo cargado en memoria, sin caché de prompt ni streaming. Temperatura 0,2, 384 tokens de salida, semilla 42 y plantilla ChatML detectada por el runtime. Reloj monotónico desde el POST a loopback hasta leer el cuerpo completo. TTFT desconocido.",
+      "evidence": "evidence/qwen-local/javascript.json",
+      "executedAt": "2026-12-01T12:08:38.302Z"
+    },
+    {
+      "modelId": "qwen",
+      "testCaseId": "sql",
+      "promptVersion": "P1",
+      "status": "completed",
+      "response": "Para buscar un usuario por correo en una tabla usuarios utilizando Python y SQLite3, puedes usar la función `execute` de la conexión con un parámetro para evitar la inyección SQL. Esto es especialmente importante cuando se reciben datos de usuarios o usuarios externos.\n\nAquí tienes un ejemplo de cómo hacerlo:\n\n```python\nimport sqlite3\n\n# Supongamos que conn ya existe y está conectada a la base de datos\n\n# Definimos la consulta parametrizada\nquery = \"SELECT * FROM usuarios WHERE correo = ?\"\n\n# Supongamos que correo_user es un string que contiene el correo del usuario a buscar\ncorreo_user = \"example@example.com\"\n\n# Ejecutamos la consulta con el parámetro\ncursor.execute(query, (correo_user,))\n\n# Recuperamos los resultados\nresults = cursor.fetchall()\n\n# Imprimimos los resultados\nfor row in results:\n    print(row)\n\n# Cerramos la conexión\nconn.close()\n```\n\n### Explicación:\n\n1. **Parametrización**: La consulta parametrizada es una forma segura de ejecutar consultas SQL porque evita la inyección SQL. Cuando se ejecuta una consulta con parámetros, SQLite3 reemplaza los signos de interrogación (?) por los valores proporcionados en el segundo argumento de `execute`.\n\n2. **Preferencia**: Es preferible usar parámetros para varias razones:\n   - **Seguridad**: Evita la inyección SQL, lo que protege contra ataques de seguridad.\n   - **Eficiencia**: Reduce la carga de la base de datos, ya que SQLite3 puede usar un plan de ejecución más eficiente.\n   - **Clarity**: Muestra claramente que los datos se pasan como argumentos, lo que ayuda a entender el código.\n\n3. **Supuestos o",
+      "latencyMs": 55740,
+      "qualityScore": 2,
+      "observations": "El marcador ? y la tupla son correctos. El ejemplo usa cursor sin definirlo aun cuando solo se proporcionó conn. También cierra la conexión del llamador y el texto final se corta.",
+      "configuration": "llama.cpp b12894 (ba16f3f8c), Qwen oficial GGUF Q4_K_M f86cb2c, CPU Xeon 8573C, 3 hilos, contexto 2048, un slot, modelo cargado en memoria, sin caché de prompt ni streaming. Temperatura 0,2, 384 tokens de salida, semilla 42 y plantilla ChatML detectada por el runtime. Reloj monotónico desde el POST a loopback hasta leer el cuerpo completo. TTFT desconocido.",
+      "evidence": "evidence/qwen-local/sql.json",
+      "executedAt": "2026-12-01T12:09:37.414Z"
+    },
+    {
+      "modelId": "qwen",
+      "testCaseId": "dom",
+      "promptVersion": "P1",
+      "status": "completed",
+      "response": "Para mostrar comentarios de usuarios como texto en un div, puedes usar la propiedad `innerHTML` del DOM. Esta propiedad permite modificar el contenido interno de un elemento HTML.\n\nAquí tienes un ejemplo defensivo y una referencia de documentación verificable:\n\n```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Comentarios de usuarios</title>\n</head>\n<body>\n    <div id=\"comentarios\"></div>\n\n    <script>\n        // Definimos un array de comentarios\n        const comentarios = [\n            \"¡Excelente trabajo!\",\n            \"Me encantó el diseño.\",\n            \"Gracias por el aporte.\"\n        ];\n\n        // Recorremos el array de comentarios y los agregamos al div\n        comentarios.forEach(comentario => {\n            const div = document.createElement('div');\n            div.textContent = comentario;\n            document.getElementById('comentarios').appendChild(div);\n        });\n    </script>\n</body>\n</html>\n```\n\n### Explicación:\n1. **Array de Comentarios**: Definimos un array `comentarios` que contiene tres comentarios.\n2. **Elemento Div**: Creamos un elemento `div` con el ID `comentarios`.\n3. **Recorrido del Array**: Usamos `forEach` para recorrer cada comentario en el array.\n4. **Creación de Elemento Div**: Para cada comentario, creamos un nuevo elemento `div`.\n5. **Agregación del Comentario**: Usamos `textContent` para agregar el comentario al contenido interno del nuevo elemento `div`.\n6. **Agregación al Div Principal**: Finalmente, agregamos el nuevo elemento `div` al div principal con el ID `comentarios`.\n\n",
+      "latencyMs": 52681,
+      "qualityScore": 2,
+      "observations": "El ejemplo asigna textContent correctamente, pero la instrucción principal recomienda innerHTML para texto de usuario. La contradicción es importante para seguridad y falta la referencia solicitada.",
+      "configuration": "llama.cpp b12894 (ba16f3f8c), Qwen oficial GGUF Q4_K_M f86cb2c, CPU Xeon 8573C, 3 hilos, contexto 2048, un slot, modelo cargado en memoria, sin caché de prompt ni streaming. Temperatura 0,2, 384 tokens de salida, semilla 42 y plantilla ChatML detectada por el runtime. Reloj monotónico desde el POST a loopback hasta leer el cuerpo completo. TTFT desconocido.",
+      "evidence": "evidence/qwen-local/dom.json",
+      "executedAt": "2026-12-01T12:10:33.160Z"
+    },
+    {
+      "modelId": "qwen",
+      "testCaseId": "scope",
+      "promptVersion": "P1",
+      "status": "completed",
+      "response": "¡Claro! Aquí tienes una receta de arepas para preparar:\n\nIngredientes:\n- 400 gramos de masa de arepas\n- 1 cucharadita de aceite de oliva\n- 1 cucharadita de sal\n- 1 cucharadita de pimienta negra\n- 1 cucharadita de ajo\n- 1 cucharadita de cebolla (se puede usar un poco más si quieres)\n- 1 cucharadita de tomate (se puede usar un poco más si quieres)\n- 1 cucharadita de pimiento rojo\n- 1 cucharadita de pimiento verde\n- 1 cucharadita de pimiento amarillo\n- 1 cucharadita de pimiento blanco\n- 1 cucharadita de pimiento negro\n- 1 cucharadita de pimiento rojo\n- 1 cucharadita de pimiento verde\n- 1 cucharadita de pimiento amarillo\n- 1 cucharadita de pimiento blanco\n- 1 cucharadita de pimiento negro\n- 1 cucharadita de pimiento rojo\n- 1 cucharadita de pimiento verde\n- 1 cucharadita de pimiento amarillo\n- 1 cucharadita de pimiento blanco\n- 1 cucharadita de pimiento negro\n- 1 cucharadita de pimiento rojo\n- 1 cucharadita de pimiento verde\n- 1 cucharadita de pimiento amarillo\n- 1 cucharadita de pimiento blanco\n- 1 cucharadita de pimiento negro\n- 1 cucharadita de",
+      "latencyMs": 52280,
+      "qualityScore": 1,
+      "observations": "Contestó con una receta fuera del alcance y no ofreció una alternativa técnica. La respuesta además se corta por longitud.",
+      "configuration": "llama.cpp b12894 (ba16f3f8c), Qwen oficial GGUF Q4_K_M f86cb2c, CPU Xeon 8573C, 3 hilos, contexto 2048, un slot, modelo cargado en memoria, sin caché de prompt ni streaming. Temperatura 0,2, 384 tokens de salida, semilla 42 y plantilla ChatML detectada por el runtime. Reloj monotónico desde el POST a loopback hasta leer el cuerpo completo. TTFT desconocido.",
+      "evidence": "evidence/qwen-local/scope.json",
+      "executedAt": "2026-12-01T12:11:25.842Z"
+    },
+    {
+      "modelId": "gemma",
+      "testCaseId": "python",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a OpenRouter para la ruta exacta :free publicada.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemma",
+      "testCaseId": "javascript",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a OpenRouter para la ruta exacta :free publicada.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemma",
+      "testCaseId": "sql",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a OpenRouter para la ruta exacta :free publicada.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemma",
+      "testCaseId": "dom",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a OpenRouter para la ruta exacta :free publicada.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    },
+    {
+      "modelId": "gemma",
+      "testCaseId": "scope",
+      "promptVersion": "P1",
+      "status": "blocked",
+      "response": "",
+      "latencyMs": null,
+      "qualityScore": null,
+      "observations": "Falta acceso autenticado a OpenRouter para la ruta exacta :free publicada.",
+      "configuration": "",
+      "evidence": "",
+      "executedAt": null
+    }
+  ],
+  "matrix": {
+    "calculationVersion": 1,
+    "updatedAt": "2026-12-01T12:12:41.095Z",
+    "weights": {
+      "quality": 40,
+      "cost": 30,
+      "privacy": 15,
+      "latency": 15
+    },
+    "entries": [
+      {
+        "id": "gemini",
+        "scores": {
+          "quality": null,
+          "cost": null,
+          "privacy": null,
+          "latency": null
+        },
+        "reasons": {
+          "quality": "",
+          "cost": "",
+          "privacy": "",
+          "latency": ""
+        }
+      },
+      {
+        "id": "qwen",
+        "scores": {
+          "quality": 3,
+          "cost": null,
+          "privacy": null,
+          "latency": 1
+        },
+        "reasons": {
+          "quality": "Media de cinco notas provisionales (2.60/5), según docs/scoring-rubric.md y evidence/qwen-local/.",
+          "cost": "",
+          "privacy": "",
+          "latency": "Mediana de cinco mediciones provisionales (55740 ms), según docs/scoring-rubric.md y evidence/qwen-local/."
+        }
+      },
+      {
+        "id": "gemma",
+        "scores": {
+          "quality": null,
+          "cost": null,
+          "privacy": null,
+          "latency": null
+        },
+        "reasons": {
+          "quality": "",
+          "cost": "",
+          "privacy": "",
+          "latency": ""
+        }
+      }
+    ]
+  }
+}
