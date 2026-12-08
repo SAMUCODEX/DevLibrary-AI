@@ -13,5 +13,5 @@
 Antes de una nueva corrida, aplica la [política ZERO COST](zero-cost.md). Los identificadores siguientes documentan el diseño de P1. Cada ruta remota queda bloqueada hasta acreditar el costo cero del modelo, la cuenta y el operador final.
 
 - **Gemini 3.1 Flash-Lite.** En Google AI Studio, verifica que la cuenta tenga acceso al modelo exacto en el nivel gratuito. Crea un chat independiente por caso y registra la configuración visible. [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-lite)
-- **Qwen2.5-Coder 1.5B Instruct.** Usa el GGUF Q4_K_M oficial y el servidor local llama.cpp con bind a loopback. El procedimiento y la evidencia están en [Ejecución local](../evidence/README.md).
+- **Qwen2.5-Coder 1.5B Instruct.** Usa el GGUF Q4_K_M oficial y el servidor local llama.cpp con bind a loopback. El procedimiento y la evidencia están en [Ejecución local](review.md).
 - **Gemma 4 26B A4B IT.** Usa una cuenta autorizada y el ID con sufijo `:free`. Verifica la cuota, el proveedor final, sus políticas y que no se active fallback de pago. Registra la adaptación si el canal transforma la instrucción de sistema. [Ruta gratuita de OpenRouter](https://openrouter.ai/google/gemma-4-26b-a4b-it:free)
